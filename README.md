@@ -1,52 +1,38 @@
 # CSV Cleaner Pro
 
-**CSV Cleaner Pro** is a Python application designed to clean and process CSV and Excel files automatically.
+Небольшой инструмент для очистки CSV и Excel-файлов.
 
-## Features
+## Возможности
+- Поддержка CSV, XLSX и XLS.
+- Удаление пробелов по краям текстовых значений.
+- Удаление полностью пустых строк.
+- Удаление полностью совпадающих строк без учёта регистра.
+- Сохранение результата в файл с суффиксом `_cleaned`.
+- Отчёт о количестве обработанных строк.
 
-- CSV and Excel file support (.csv, .xlsx, .xls).
-- Automatic removal of duplicate rows.
-- Case-insensitive duplicate detection.
-- Removal of empty rows.
-- Automatic whitespace cleanup.
-- Graphical user interface.
-- Automatic generation of cleaned files.
-- Processing statistics and reports.
+Важно: дубликатами считаются только строки, у которых совпадают все столбцы. Если нужно искать дубли по одному полю (например, артикулу или email), логику нужно отдельно настроить под задачу.
 
-## Technologies
-
-- Python
-- Pandas
-- Tkinter
-
-## Installation
-
-Clone or download this repository.
-
-Install dependencies:
+## Установка
+Рекомендуется Python 3.10 или новее.
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-## Usage
-
-Run the graphical interface:
-
-```bash
-python gui.py
-```
-
-Or use the command-line version:
+## Запуск
+Положите исходный файл рядом с `main.py` или укажите полный путь:
 
 ```bash
 python main.py products.csv
 ```
 
-The cleaned file will be saved automatically.
+Для Excel:
 
-## Project Purpose
+```bash
+python main.py products.xlsx
+```
 
-This project demonstrates practical Python skills in file processing, data cleaning, automation, and GUI development.
+Результат появится рядом с исходным файлом: `products_cleaned.csv` или `products_cleaned.xlsx`.
 
-**Author:Yuoukii**
+## Тест
+В архиве есть `products.csv` с примерами повторяющихся строк.
